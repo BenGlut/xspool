@@ -6,20 +6,24 @@ require("dotenv").config();
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+// Served under a GitHub project-pages sub-path. Docusaurus does NOT prepend
+// baseUrl to entries in the `scripts` array, so build it explicitly here.
+const baseUrl = "/xspool/";
+
 const config: Config = {
   title: "xspool",
   tagline: "Dinosaurs are cool",
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
-  url: "https://xspool.com/",
+  url: "https://benglut.github.io",
   // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
-  baseUrl: "/",
+  // For GitHub project pages deployment, it must be '/<projectName>/'
+  baseUrl,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: "xperiments", // Usually your GitHub org/user name.
+  organizationName: "BenGlut", // Usually your GitHub org/user name.
   projectName: "xspool", // Usually your repo name.
 
   onBrokenLinks: "throw",
@@ -35,11 +39,11 @@ const config: Config = {
   trailingSlash: false, // Optional: Remove trailing slashes
   scripts: [
     {
-      src: "/js/cookie.js",
+      src: `${baseUrl}js/cookie.js`,
       async: false,
     },
     {
-      src: "/js/cookie-consent.js",
+      src: `${baseUrl}js/cookie-consent.js`,
       async: false,
     },
   ],

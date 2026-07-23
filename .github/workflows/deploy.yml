@@ -31,11 +31,12 @@ jobs:
       - name: Build Docusaurus
         run: npm run build
 
-      - name: Clone xspool-bin into build folder
+      - name: Clone xspool-bin (repaired community mirror) into build folder
         run: |
-          git clone https://github.com/xperiments/xspool-bin.git temp-bin
+          git clone https://github.com/BenGlut/xspool-bin.git temp-bin
           mkdir -p build/install
           cp -r temp-bin/* build/install/
+          rm -rf build/install/.git
 
       - name: Upload Build Artifact
         uses: actions/upload-pages-artifact@v3
